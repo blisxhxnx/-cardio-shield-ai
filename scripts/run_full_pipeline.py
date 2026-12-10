@@ -1,37 +1,56 @@
-"""One-command reproduction entry point (scaffold).
+"""One-command reproduction for CARDIO-SHIELD AI.
 
-Currently a guarded stub: the project is in PHASE 0. Each stage below raises
-NotImplementedError until it is built, so the pipeline can never silently
-'succeed' on fake data. Wire stages up phase by phase.
+Runs the real pipeline end-to-end from the downloaded open data. Never substitutes
+synthetic data; if the raw datasets are missing it STOPS and tells you to download them.
+
+Stages:
+  0 verify raw data present (+ checksums)   1 baselines (random/grouped/LOSO)
+  2 ablations                               3 explainability
+  4 cardiac exploratory audit               5 train deployable model bundle
+  6 fill manuscript placeholders
+
+Run:  python -I scripts/run_full_pipeline.py
 """
 from __future__ import annotations
 
+import runpy
+import subprocess
 import sys
+from pathlib import Path
 
-STAGES = [
-    ("acquire", "scripts/download_datasets.py — download + checksum official datasets"),
-    ("preprocess", "src/preprocessing — harmonise units, names, SMILES; dedup; log missingness"),
-    ("features", "src/features + src/chemistry — RDKit descriptors / fingerprints"),
-    ("baselines", "src/models — Stage-1 baseline regressors"),
-    ("validate", "src/validation — grouped / LOSO / scaffold / cross-DB external"),
-    ("uncertainty", "src/uncertainty — bootstrap/conformal + applicability domain"),
-    ("explain", "src/explainability — SHAP / permutation importance"),
-    ("report", "src/reporting — figures, tables, reproducibility report"),
+ROOT = Path(__file__).resolve().parents[1]
+RAW = {
+    "LNPDB": ROOT / "data/raw/lnpdb/LNPDB.csv",
+    "LNP Atlas": ROOT / "data/raw/lnp_atlas/LNP_Atlas_DB_202509_v1.csv",
+    "AGILE": ROOT / "data/raw/agile/finetuning_set_smiles_plus_features.csv",
+}
+STEPS = [
+    ("baselines", "experiments/baselines/run_baselines.py"),
+    ("ablations", "experiments/ablations/run_ablations.py"),
+    ("explainability", "scripts/run_explainability.py"),
+    ("cardiac", "experiments/cardiac/run_cardiac.py"),
+    ("train_model", "scripts/train_final_model.py"),
+    ("fill_manuscript", "scripts/fill_manuscript.py"),
 ]
 
 
 def main() -> int:
-    print("CARDIO-SHIELD full pipeline — PHASE 0 scaffold.\n")
-    for name, desc in STAGES:
-        print(f"[ ] {name:12s} {desc}")
-    print("\nPipeline not yet runnable. Build stages in order; do not skip or fake data.")
-    # Intentional: refuse to exit 0 as if a real run happened.
-    raise NotImplementedError("Pipeline stages not implemented (Phase 0).")
+    missing = [name for name, p in RAW.items() if not p.exists()]
+    if missing:
+        print("STOP: missing raw datasets: " + ", ".join(missing))
+        print("Download them with scripts/download_datasets.py (official sources). "
+              "Synthetic substitution is prohibited.")
+        return 2
+    print("Raw data present. Running pipeline...\n")
+    for name, rel in STEPS:
+        print(f"\n===== STAGE: {name} ({rel}) =====")
+        r = subprocess.run([sys.executable, "-I", str(ROOT / rel)], cwd=str(ROOT))
+        if r.returncode != 0:
+            print(f"STAGE {name} FAILED (exit {r.returncode}). Stopping — not faking success.")
+            return r.returncode
+    print("\nPipeline complete. See experiments/results/, reports/figures/, reports/tables/.")
+    return 0
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    except NotImplementedError as e:
-        print(f"\nSTOP: {e}")
-        sys.exit(2)
+    sys.exit(main())

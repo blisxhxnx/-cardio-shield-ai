@@ -1,0 +1,8 @@
+CARDIAC RESULT CAVEATS (binding):
+- Single study (PMID 38424061); n_studies=1 -> NOT generalisable.
+- Mouse in-vivo, not human.
+- DNA-barcode biodistribution UPTAKE, not functional RNA delivery/expression.
+- ORGAN-level (heart tissue), not cardiomyocyte cell-resolved; no cell-type control.
+- Narrow ionizable-lipid library on a shared DOPE/Chol/DMPE-PEG2000 backbone.
+- These scores are HYPOTHESIS-GENERATING only; they rank candidates for wet-lab testing.
+- NO validated cardiac-selective predictor is claimed or produced.
