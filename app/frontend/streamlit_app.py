@@ -16,8 +16,10 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 MODEL = ROOT / "models/luminescence_model.joblib"
+RAW = ROOT / "data/raw/lnpdb/LNPDB.csv"
 RESULTS = ROOT / "experiments/results"
 FIGS = ROOT / "reports/figures"
 
@@ -31,12 +33,33 @@ tab = st.sidebar.radio("Section", [
     "Explainability", "Limitations"])
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner=False)
 def load_bundle():
+    """Load the model bundle; build it on first launch if missing (cloud-friendly).
+
+    The .joblib bundle and raw data are git-ignored (regenerable), so on a fresh
+    deployment we download the open datasets and train once, then cache.
+    """
+    import joblib
     if MODEL.exists():
-        import joblib
         return joblib.load(MODEL)
-    return None
+    with st.status("First launch: preparing model (downloads open data + trains once)...",
+                   expanded=True) as status:
+        try:
+            if not RAW.exists():
+                st.write("Downloading datasets (LNPDB / LNP Atlas / AGILE, CC BY 4.0)...")
+                import download_datasets
+                if download_datasets.main() != 0:
+                    status.update(label="Dataset download failed.", state="error")
+                    return None
+            st.write("Training model bundle (bootstrap XGBoost ensemble)...")
+            import train_final_model
+            train_final_model.main()
+            status.update(label="Model ready.", state="complete")
+        except Exception as e:  # noqa: BLE001
+            status.update(label=f"Bootstrap failed: {e}", state="error")
+            return None
+    return joblib.load(MODEL) if MODEL.exists() else None
 
 
 @st.cache_data
@@ -68,7 +91,8 @@ elif tab == "Formulation analysis":
     st.header("Predict normalized delivery (luminescence) — ESTIMATE with uncertainty")
     bundle = load_bundle()
     if bundle is None:
-        st.warning("Model bundle not found — run scripts/train_final_model.py first.")
+        st.error("Could not prepare the model (data download or training failed). "
+                 "Check logs; locally run `python -I scripts/run_full_pipeline.py`.")
     else:
         feats = bundle["feature_names"]
         med = bundle["feature_medians"]
