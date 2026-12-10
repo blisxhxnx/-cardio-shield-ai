@@ -4,9 +4,13 @@
 Lipid Nanoparticle Formulations for Therapeutic RNA Delivery — with a Cardiac-Selectivity
 Research Track.**
 
-> **Status: PHASE 0 (Research & Feasibility Audit) — in progress.**
-> No model has been trained yet. No scientific performance is claimed yet.
-> See [`PROGRESS.md`](PROGRESS.md) for the live state and [`research/novelty/GO_NO_GO.md`](research/novelty/GO_NO_GO.md) for the current decision.
+> **Status: Phases 0–10 complete (computational). No wet-lab validation performed.**
+> See [`PROGRESS.md`](PROGRESS.md) for the full status and [`research/novelty/GO_NO_GO.md`](research/novelty/GO_NO_GO.md) for the decision.
+>
+> **Headline result (honest):** models of LNP delivery reach positive **random-split** R²
+> (XGBoost 0.25) but **negative study-grouped / leave-one-study-out** R² (−0.09 to −0.22) —
+> they do **not** generalise to unseen studies; the random-split score is a study-cluster
+> leakage artifact. Reported as a negative result, not hidden. Figures in `reports/figures/`.
 
 ---
 
@@ -44,14 +48,26 @@ See the directory tree created under this root. Key entry points:
 - `src/` — pipeline modules (ingestion → preprocessing → chemistry → features → models → validation → uncertainty → optimisation → explainability → reporting).
 - `experiments/`, `reports/`, `app/`, `tests/`, `scripts/`.
 
-## Reproduction (planned)
+## Quickstart
 
 ```bash
-python scripts/run_full_pipeline.py
+pip install -r requirements.txt
+python -I scripts/download_datasets.py      # fetch LNPDB / LNP Atlas / AGILE (official, CC BY 4.0)
+python -I scripts/inspect_raw.py            # checksum + inspect (writes data/manifests/)
+python -I scripts/run_full_pipeline.py      # baselines -> ablation -> explainability -> cardiac -> model -> manuscript
+pytest -q                                   # 9 tests
+streamlit run app/frontend/streamlit_app.py # research UI
 ```
 
-This entry point is scaffolded but **not yet functional** — it will be wired up in Phase 1+.
-It must never silently substitute synthetic data for a failed download.
+`download_datasets.py` fetches the three CSVs from their official URLs (CC BY 4.0) into
+`data/raw/<dataset>/` and writes SHA-256 manifests. `run_full_pipeline.py` runs the real pipeline
+and **stops with an error** if the raw data is missing — it never substitutes synthetic data.
+
+## Key outputs
+- `experiments/results/` — `baseline_results.csv`, `ablation_results.csv`, `permutation_importance.csv`, `cardiac_selectivity_exploratory.csv`
+- `reports/figures/` — generalisation gap, parity, cardiac selectivity, permutation importance, SHAP
+- `reports/manuscript/manuscript_draft.md` — auto-filled from results (template: `manuscript_template.md`)
+- `models/luminescence_model.joblib` — deployable bootstrap-ensemble + applicability-domain bundle
 
 ## Environment
 

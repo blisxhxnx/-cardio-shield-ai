@@ -1,0 +1,95 @@
+Raw data present. Running pipeline...
+
+
+===== STAGE: baselines (experiments/baselines/run_baselines.py) =====
+ModellingFrame(endpoint='luminescence_normalized', n=14292, n_features=24, n_studies=30)
+features: ['Molecular.Weight', 'LogP', 'Topological.Polar.Surface.Area', 'Hydrogen.Bond.Donors', 'Hydrogen.Bond.Acceptors', 'Rotatable.Bonds', 'Rings', 'Aromatic.Rings', 'Heavy.Atoms', 'van.der.Waals.Molecular.Volume', 'Molar.Refractivity', 'Fraction.sp3.Carbons', 'sp3.Carbons', 'Nitrogen.Count', 'has_ester', 'has_carbonate', 'has_disulfide', 'IL_molratio', 'HL_molratio', 'CHL_molratio', 'PEG_molratio', 'IL_to_nucleicacid_massratio', 'IL_to_nucleicacid_chargeratio', 'Dose_ug_nucleicacid']
+  ridge          random   R2=0.044 [0.038,0.050] RMSE=0.977 Spearman=0.203
+  ridge          grouped  R2=-0.091 [-0.105,-0.079] RMSE=1.044 Spearman=0.094
+  ridge          loso     R2=-0.017 [-0.025,-0.008] RMSE=1.008 Spearman=0.121
+  random_forest  random   R2=0.211 [0.192,0.227] RMSE=0.888 Spearman=0.455
+  random_forest  grouped  R2=-0.162 [-0.178,-0.146] RMSE=1.078 Spearman=0.056
+  random_forest  loso     R2=-0.119 [-0.134,-0.102] RMSE=1.057 Spearman=0.075
+  extra_trees    random   R2=0.206 [0.183,0.222] RMSE=0.891 Spearman=0.464
+  extra_trees    grouped  R2=-0.147 [-0.163,-0.132] RMSE=1.071 Spearman=0.051
+  extra_trees    loso     R2=-0.088 [-0.101,-0.075] RMSE=1.043 Spearman=0.073
+  xgboost        random   R2=0.251 [0.233,0.265] RMSE=0.865 Spearman=0.483
+  xgboost        grouped  R2=-0.190 [-0.209,-0.171] RMSE=1.091 Spearman=0.058
+  xgboost        loso     R2=-0.132 [-0.151,-0.115] RMSE=1.064 Spearman=0.099
+  lightgbm       random   R2=0.245 [0.226,0.261] RMSE=0.869 Spearman=0.482
+  lightgbm       grouped  R2=-0.223 [-0.242,-0.204] RMSE=1.105 Spearman=0.061
+  lightgbm       loso     R2=-0.123 [-0.141,-0.107] RMSE=1.060 Spearman=0.088
+  dummy_mean     random   R2=-0.000 [-0.000,0.000] RMSE=1.000 Spearman=-0.012
+  dummy_mean     grouped  R2=0.000 [-0.000,-0.000] RMSE=1.000 Spearman=-0.012
+  dummy_mean     loso     R2=0.000 [-0.000,-0.000] RMSE=1.000 Spearman=-0.005
+
+saved C:\Users\sures\CARDIO_SHIELD\experiments\results\baseline_results.csv
+best grouped model: dummy_mean (R2=0.000)
+saved figures -> C:\Users\sures\CARDIO_SHIELD\reports\figures
+
+===== STAGE: ablations (experiments/ablations/run_ablations.py) =====
+  descriptors                              nfeat=14 grouped R2=-0.076 RMSE=1.037
+  struct_flags                             nfeat= 3 grouped R2=-0.012 RMSE=1.006
+  formulation                              nfeat= 7 grouped R2=-0.074 RMSE=1.036
+  descriptors+struct_flags                 nfeat=17 grouped R2=-0.095 RMSE=1.046
+  descriptors+formulation                  nfeat=21 grouped R2=-0.205 RMSE=1.097
+  struct_flags+formulation                 nfeat=10 grouped R2=-0.094 RMSE=1.046
+  descriptors+struct_flags+formulation     nfeat=24 grouped R2=-0.190 RMSE=1.091
+
+saved C:\Users\sures\CARDIO_SHIELD\experiments\results\ablation_results.csv
+
+===== STAGE: explainability (scripts/run_explainability.py) =====
+Top features (permutation importance on held-out studies):
+                       feature  importance_mean  importance_std
+               Rotatable.Bonds         0.231857        0.017565
+                   HL_molratio         0.041644        0.005719
+                Nitrogen.Count         0.034400        0.002988
+                          LogP         0.029321        0.003390
+                   sp3.Carbons         0.028344        0.002142
+           Dose_ug_nucleicacid         0.025116        0.008856
+              Molecular.Weight         0.020230        0.003162
+          Fraction.sp3.Carbons         0.018009        0.004987
+Topological.Polar.Surface.Area         0.010025        0.010144
+            Molar.Refractivity         0.008966        0.002593
+       Hydrogen.Bond.Acceptors         0.008850        0.005223
+                         Rings         0.005931        0.003761
+saved SHAP summary figure
+saved -> C:\Users\sures\CARDIO_SHIELD\experiments\results\permutation_importance.csv and figures
+
+===== STAGE: cardiac (experiments/cardiac/run_cardiac.py) =====
+PMID 38424061 | compositions paired (heart + >=1 organ): 62
+organs measured: ['heart', 'kidney', 'liver', 'lung', 'spleen']
+heart_selectivity range: -1.818 .. 1.377
+
+Top 10 heart-selective compositions (EXPLORATORY, single-study):
+Model_target                                  heart  kidney  liver   lung  spleen  heart_selectivity
+compo                                                                                               
+6_A2_T8b|35.0|DOPE|Cholesterol|DMPE-PEG2000   0.724  -0.584 -0.931 -0.793  -0.305              1.377
+4_A3_T7b2|35.0|DOPE|Cholesterol|DMPE-PEG2000  0.017  -1.884 -1.498 -0.324  -1.208              1.246
+1_A3_T7b2|35.0|DOPE|Cholesterol|DMPE-PEG2000  1.032  -0.361 -0.985  0.524   0.465              1.121
+6_A2_T7b2|35.0|DOPE|Cholesterol|DMPE-PEG2000  1.194   0.803 -0.459 -1.212   1.165              1.120
+4_A2_T6b|35.0|DOPE|Cholesterol|DMPE-PEG2000   1.251   0.639 -1.113  1.094   0.286              1.025
+2_A3_T7b2|35.0|DOPE|Cholesterol|DMPE-PEG2000  0.652  -0.810 -0.772  0.325  -0.166              1.007
+8_A2_T7b2|35.0|DOPE|Cholesterol|DMPE-PEG2000  0.858   0.510 -0.809 -0.792   0.913              0.902
+3_A3_T7b2|35.0|DOPE|Cholesterol|DMPE-PEG2000  0.532  -0.709 -0.388  0.401  -0.328              0.788
+2_A2_T7b|35.0|DOPE|Cholesterol|DMPE-PEG2000  -0.001  -0.940 -1.165  0.002  -1.029              0.782
+4_A2_T7b|35.0|DOPE|Cholesterol|DMPE-PEG2000   1.191   0.830 -0.764  1.258   0.522              0.730
+
+CARDIAC RESULT CAVEATS (binding):
+- Single study (PMID 38424061); n_studies=1 -> NOT generalisable.
+- Mouse in-vivo, not human.
+- DNA-barcode biodistribution UPTAKE, not functional RNA delivery/expression.
+- ORGAN-level (heart tissue), not cardiomyocyte cell-resolved; no cell-type control.
+- Narrow ionizable-lipid library on a shared DOPE/Chol/DMPE-PEG2000 backbone.
+- These scores are HYPOTHESIS-GENERATING only; they rank candidates for wet-lab testing.
+- NO validated cardiac-selective predictor is claimed or produced.
+
+
+===== STAGE: train_model (scripts/train_final_model.py) =====
+training ensemble on 14292 rows / 30 studies ...
+saved bundle -> C:\Users\sures\CARDIO_SHIELD\models\luminescence_model.joblib
+
+===== STAGE: fill_manuscript (scripts/fill_manuscript.py) =====
+filled 11 placeholders; still unfilled: none
+
+Pipeline complete. See experiments/results/, reports/figures/, reports/tables/.

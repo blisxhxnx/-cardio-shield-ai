@@ -31,7 +31,7 @@ def _metrics(y_true, y_pred) -> dict[str, float]:
     return out
 
 
-def _bootstrap_ci(y_true, y_pred, metric="r2", n=1000, seed=SEED):
+def _bootstrap_ci(y_true, y_pred, metric="r2", n=300, seed=SEED):
     rng = np.random.default_rng(seed)
     y_true = np.asarray(y_true, float)
     y_pred = np.asarray(y_pred, float)

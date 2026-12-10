@@ -37,17 +37,17 @@ def get_models() -> dict[str, Pipeline]:
         "mlp": _linear(MLPRegressor(hidden_layer_sizes=(128, 64), max_iter=400,
                                     early_stopping=True, random_state=SEED)),
         "random_forest": _tree(RandomForestRegressor(
-            n_estimators=400, n_jobs=-1, random_state=SEED)),
+            n_estimators=120, max_depth=18, n_jobs=-1, random_state=SEED)),
         "extra_trees": _tree(ExtraTreesRegressor(
-            n_estimators=400, n_jobs=-1, random_state=SEED)),
+            n_estimators=120, max_depth=18, n_jobs=-1, random_state=SEED)),
         "xgboost": _tree(XGBRegressor(
-            n_estimators=500, max_depth=6, learning_rate=0.05,
+            n_estimators=300, max_depth=5, learning_rate=0.07,
             subsample=0.8, colsample_bytree=0.8, n_jobs=-1,
-            random_state=SEED, verbosity=0)),
+            tree_method="hist", random_state=SEED, verbosity=0)),
     }
     if _HAS_LGBM:
         models["lightgbm"] = _tree(LGBMRegressor(
-            n_estimators=600, learning_rate=0.05, num_leaves=63,
+            n_estimators=400, learning_rate=0.07, num_leaves=47,
             subsample=0.8, colsample_bytree=0.8, n_jobs=-1,
             random_state=SEED, verbose=-1))
     return models

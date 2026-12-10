@@ -6,9 +6,10 @@ data/processed/*
 !data/**/.gitkeep
 !data/manifests/*
 
-# Models & large artefacts
+# Models & large artefacts (regenerable via scripts/train_final_model.py)
 models/*
 !models/.gitkeep
+!models/*.meta.json
 *.pt
 *.pkl
 *.joblib

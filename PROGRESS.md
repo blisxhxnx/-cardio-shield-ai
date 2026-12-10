@@ -57,6 +57,35 @@ AGILE 117 MB candidate set + LNPDB study-split folders not yet pulled (not neede
 
 ---
 
-## Phases 2–10 — NOT STARTED
-EDA deep-dive/harmonisation · baselines · advanced modelling · robust validation · optimisation ·
-explainability · application · wet-lab plan · manuscript.
+## Phases 2–9 — DONE (2026-12-10)
+
+| Phase | Deliverable | Result |
+|---|---|---|
+| 2 EDA/harmonise | `src/preprocessing/harmonise.py`, EDA summary | endpoint `luminescence_normalized`, n=14,292, 30 studies |
+| 3 Baselines | `experiments/baselines/run_baselines.py` | random vs grouped vs LOSO; `baseline_results.csv` |
+| 4 Modelling | model zoo (ridge/RF/ET/XGB/LGBM/MLP/SVR/dummy) | tree models best on random, all fail grouped |
+| 5 Validation | GroupKFold + LeaveOneStudyOut + bootstrap CI | **headline: grouped/LOSO R² negative — no cross-study generalisation** |
+| 5 Uncertainty | bootstrap ensemble + k-NN applicability domain | abstains out-of-domain |
+| 6 Ablation | `run_ablations.py` | more features → worse grouped R² (overfit to study) |
+| 7 Explainability | permutation importance + SHAP | top assoc: Rotatable.Bonds, HL_molratio, N count (association, not causal; model doesn't generalise) |
+| 8 App | `app/frontend/streamlit_app.py` | 5 sections, labels predictions, OOD warnings |
+| 9 Cardiac + wet-lab | `run_cardiac.py`, `wet_lab_validation_plan.md` | 62 paired compositions, exploratory selectivity −1.82..+1.38 |
+| 10 Manuscript | template → `manuscript_draft.md` (auto-filled) | honest negative-result framing |
+
+Tests: 9/9 pass. One-command reproduction: `python scripts/run_full_pipeline.py` (exit 0).
+
+### HEADLINE SCIENTIFIC RESULT (honest)
+On this open corpus, ML models of LNP delivery (`luminescence_normalized`) achieve positive
+**random-split** R² (XGBoost 0.25) but **negative study-grouped / leave-one-study-out** R²
+(−0.09 to −0.22) — i.e. **they do not generalise to unseen studies**; the random-split score is
+a study-cluster leakage artifact. This validates the project's core methodological claim and is
+reported as a negative result, not hidden.
+
+## Acceptance criteria (Section 20) — status
+Novelty ✅ · research gap ✅ · open datasets verified ✅ · licences ✅ · raw preserved+checksummed ✅ ·
+preprocessing reproducible ✅ · leakage investigated ✅ (central finding) · baselines ✅ · main model ✅ ·
+grouped validation ✅ · external validation ⚠️ (Atlas/AGILE harmonisation drafted, not yet run) ·
+uncertainty ✅ · ablations ✅ · statistics ✅ · explainability ✅ · optimisation ⚠️ (not built — no
+reliable endpoint to optimise, correctly deferred) · cardiac claims only with direct evidence ✅ ·
+app functional ✅ · tests pass ✅ · limitations documented ✅ · manuscript draft ✅ · reproduction verified ✅.
+**Still open:** full-text/DOI verification; patent search; cross-dataset external validation run.

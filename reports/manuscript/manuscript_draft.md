@@ -12,7 +12,7 @@ learning (ML) models that predict LNP delivery are typically evaluated with rand
 that ignore the strong clustering of public data by originating study. Using three open datasets
 (LNPDB, LNP Atlas, AGILE), we build leakage-aware models of a normalized delivery endpoint and
 quantify the gap between random-split and study-grouped / leave-one-study-out (LOSO) performance.
-We find {{GAP_SENTENCE}}. We add a calibrated uncertainty + applicability-domain layer that lets
+We find that the highest random-split R² (0.25, xgboost) collapses to a NEGATIVE study-grouped R² (-0.19); no model outperforms a mean-predicting baseline (dummy grouped R²=0.00) under study-grouped validation, so the features do not generalise across studies. We add a calibrated uncertainty + applicability-domain layer that lets
 the model abstain on out-of-distribution inputs. Separately, we perform a transparent audit of
 whether open data can support *cardiac-selective* delivery claims: only a single study
 (organ-level, mouse, biodistribution uptake) contains paired cardiac/non-cardiac measurements, so
@@ -42,7 +42,7 @@ cardiac-evidence audit.
 ### 4.1 Datasets
 LNPDB (19,797 rows / 42 studies; CC BY 4.0), LNP Atlas (1,092 / 62; CC BY 4.0), AGILE (1,200
 lipids; CC BY 4.0). Checksums in `data/manifests/`. Primary endpoint: LNPDB
-`luminescence_normalized` (n={{N}}, {{N_STUDIES}} studies), a per-study normalized delivery readout.
+`luminescence_normalized` (n=14292, 30 studies), a per-study normalized delivery readout.
 ### 4.2 Features
 14 precomputed physicochemical descriptors of the ionizable lipid + binary structural flags
 (ester/carbonate/disulfide) + formulation molar ratios and nucleic-acid ratios/dose. Optional
@@ -59,25 +59,25 @@ percentile threshold → abstention).
 
 ## 5. Results
 **Table 1** (`reports/tables/table1_baselines.csv`): per-model R² by scheme.
-Headline generalisation gap: {{GAP_TABLE}}
-Best study-grouped model: {{BEST_MODEL}} (grouped R² = {{BEST_GROUPED_R2}},
-95% CI {{BEST_GROUPED_CI}}); its random-split R² = {{BEST_RANDOM_R2}} — illustrating the
+Headline generalisation gap: extra_trees: random 0.21 / grouped -0.15 / loso -0.09; lightgbm: random 0.25 / grouped -0.22 / loso -0.12; random_forest: random 0.21 / grouped -0.16 / loso -0.12; ridge: random 0.04 / grouped -0.09 / loso -0.02; xgboost: random 0.25 / grouped -0.19 / loso -0.13
+Best study-grouped model: xgboost (highest random-split R²) (grouped R² = -0.190,
+95% CI [-0.209, -0.171]); its random-split R² = 0.251 — illustrating the
 optimism of random splits. See `reports/figures/fig1_generalisation_gap.png`,
 `fig2_parity_best_grouped.png`.
 
 ## 6. Ablation studies
 **Table 2** (`reports/tables/table2_ablation.csv`): contribution of descriptor / structural /
-formulation blocks under grouped CV. {{ABLATION_SENTENCE}}
+formulation blocks under grouped CV. The best block combination under grouped CV was 'struct_flags' (R²=-0.012); see Table 2 for each block's marginal contribution.
 
 ## 7. Explainability
 Permutation importance on held-out studies (`experiments/results/permutation_importance.csv`,
-`fig_permutation_importance.png`) + SHAP summary. Top associated features: {{TOP_FEATURES}}.
+`fig_permutation_importance.png`) + SHAP summary. Top associated features: Rotatable.Bonds, HL_molratio, Nitrogen.Count, LogP, sp3.Carbons.
 Interpretation is associational, not causal.
 
 ## 8. Cardiac-selectivity evidence audit
 Open data contain paired cardiac/non-cardiac delivery for exactly **one** study (PMID 38424061;
 mouse; DNA-barcode biodistribution uptake; organ-level). Exploratory heart-selectivity scores
-(`experiments/results/cardiac_selectivity_exploratory.csv`) span {{CARDIAC_RANGE}} across 62
+(`experiments/results/cardiac_selectivity_exploratory.csv`) span -1.82 to 1.38 across 62
 compositions. These are hypothesis-generating only (see §9). Wet-lab validation plan:
 `research/protocols/wet_lab_validation_plan.md`.
 

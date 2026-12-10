@@ -3,5 +3,7 @@
   "file": "LNP_Atlas_DB_202509_v1.csv",
   "bytes": 1785032,
   "sha256": "624ba8424cc89855251ff20d8a3edf81f36e87a89b0f8c789c375860bbe83cb0",
+  "source": "https://zenodo.org/api/records/17243733/files/LNP_Atlas_DB_202509_v1.csv/content",
+  "licence": "CC BY 4.0 (Zenodo 10.5281/zenodo.17243732)",
   "retrieved": "2026-12-10"
 }
