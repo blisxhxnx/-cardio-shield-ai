@@ -1,0 +1,40 @@
+# Core
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+pyyaml>=6.0
+
+# ML
+scikit-learn>=1.4
+xgboost>=2.0
+lightgbm>=4.1
+# catboost>=1.2        # enable only if used
+torch>=2.2             # CPU build is fine for laptop-scale models
+
+# Chemistry
+rdkit>=2024.3.1
+
+# Validation / stats / optimisation
+optuna>=3.5
+# mapie>=0.8           # conformal prediction (enable when used)
+
+# Explainability
+shap>=0.44
+
+# Viz
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.18
+
+# App
+fastapi>=0.110
+uvicorn>=0.29
+streamlit>=1.33
+
+# Repro / tooling
+pytest>=8.0
+pytest-cov>=4.1
+
+# Experiment tracking (optional, enable if used)
+# mlflow>=2.12
+# dvc>=3.50

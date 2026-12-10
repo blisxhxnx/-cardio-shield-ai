@@ -1,0 +1,19 @@
+# Experiment configuration — CARDIO-SHIELD AI
+seed: 42
+
+validation:
+  random_split: true            # reported ONLY as optimistic upper bound
+  grouped_publication_split: true
+  leave_one_study_out: true
+  scaffold_split: true
+  cross_database_external: true # train on one DB, test on an independent DB
+
+metrics:
+  regression: [mae, rmse, r2, spearman, pearson]
+  calibration: [interval_coverage]
+  classification: [auroc, auprc]   # if any classification endpoint is used
+  bootstrap_ci: true
+
+reporting:
+  report_all_runs: true          # no cherry-picking seeds
+  log_failures: true

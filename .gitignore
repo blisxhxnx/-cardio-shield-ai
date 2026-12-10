@@ -1,0 +1,39 @@
+# Data — keep raw immutable but out of git; track via manifests/checksums instead
+data/raw/*
+data/external/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+!data/manifests/*
+
+# Models & large artefacts
+models/*
+!models/.gitkeep
+*.pt
+*.pkl
+*.joblib
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Experiment tracking
+mlruns/
+.dvc/cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Reports build artefacts
+reports/figures/*.tmp

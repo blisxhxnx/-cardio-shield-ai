@@ -1,0 +1,33 @@
+# Data configuration — CARDIO-SHIELD AI
+# Phase 1 populates checksums + exact filenames after download.
+
+seed: 42
+
+datasets:
+  lnp_atlas:
+    enabled: true
+    doi: "10.5281/zenodo.17243732"
+    url: "https://doi.org/10.5281/zenodo.17243732"
+    licence: "CC BY 4.0"
+    raw_dir: "data/raw/lnp_atlas"
+    sha256: null          # fill after download
+  lnpdb:
+    enabled: true
+    doi: "10.1038/s41467-026-68818-1"
+    url: "https://lnpdb.molcube.com"
+    code: "https://github.com/evancollins1/LNPDB"
+    licence: "CC BY 4.0 (confirm)"
+    raw_dir: "data/raw/lnpdb"
+    sha256: null
+  agile:
+    enabled: true
+    doi: "10.5281/zenodo.21422889"
+    url: "https://doi.org/10.5281/zenodo.21422889"
+    code: "https://github.com/bowang-lab/AGILE"
+    licence: "CC BY 4.0"
+    raw_dir: "data/raw/agile"
+    sha256: null
+
+policy:
+  allow_synthetic_in_results: false   # HARD RULE
+  fail_on_download_error: true        # never silently skip or substitute

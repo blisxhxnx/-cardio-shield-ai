@@ -1,0 +1,14 @@
+[project]
+name = "cardio-shield-ai"
+version = "0.0.1"
+description = "AI framework for open-data LNP formulation modelling, with a cardiac-selectivity research track."
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

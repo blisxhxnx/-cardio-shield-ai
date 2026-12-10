@@ -1,0 +1,7 @@
+{
+  "dataset": "agile",
+  "file": "finetuning_set_smiles_plus_features.csv",
+  "bytes": 16361671,
+  "sha256": "cd6f0c31872c0d0fbdb0bdb8855e577d7cf2d2f99a7be96b2cad2e0f772a0630",
+  "retrieved": "2026-12-10"
+}

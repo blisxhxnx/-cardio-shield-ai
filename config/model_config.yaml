@@ -1,0 +1,25 @@
+# Model configuration — CARDIO-SHIELD AI
+seed: 42
+
+baselines:
+  - linear
+  - ridge
+  - random_forest
+  - extra_trees
+  - xgboost
+  - lightgbm
+  - svr
+  - mlp
+
+representations:
+  - rdkit_descriptors
+  - morgan_fingerprints
+  # - molecular_graph   # enable only if it beats tabular under grouped CV
+
+targets:
+  physicochemical: [particle_size, pdi, zeta_potential, encapsulation_efficiency]
+  delivery: [delivery_efficiency]      # kept separate; assay-heterogeneous
+
+uncertainty:
+  method: bootstrap_ensemble            # or conformal / quantile
+  applicability_domain: true            # refuse out-of-domain predictions
