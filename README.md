@@ -76,8 +76,9 @@ model bundle (both are git-ignored / regenerable), then caches them.
 
 1. Push to GitHub (done).
 2. Go to **share.streamlit.io** → *New app* → pick this repo + branch `main`.
-3. **Main file path:** `app/frontend/streamlit_app.py`
-4. **Advanced settings → Python version:** `3.11` (for RDKit wheel compatibility).
+3. **Main file path:** leave the default — Streamlit auto-detects the root `streamlit_app.py`
+   (it launches `app/frontend/streamlit_app.py` for you, so no custom path is needed).
+4. **Advanced settings → Python version:** `3.11`.
 5. Deploy. First load takes ~1–2 min (one-time data download + model training); later loads are cached.
 
 Locally: `streamlit run app/frontend/streamlit_app.py`.
