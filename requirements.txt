@@ -11,9 +11,10 @@ scikit-learn>=1.4
 xgboost>=2.0
 lightgbm>=4.1
 
-# Chemistry (optional at runtime: the deployed app does NOT require it; the pipeline
-# uses LNPDB's precomputed descriptors. Needed only for fingerprints/SMILES validation.)
-rdkit>=2024.3.1
+# Chemistry — OPTIONAL, not imported by the app or the current pipeline (LNPDB ships
+# precomputed descriptors). Install separately only if you add fingerprints/SMILES work:
+#   pip install "rdkit>=2024.3.1"
+# Left out of requirements so the cloud build never fails on an RDKit wheel.
 
 # Explainability
 shap>=0.44
